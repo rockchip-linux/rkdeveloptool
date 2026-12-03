@@ -3,6 +3,7 @@ rkdeveloptool gives you a simple way to read/write rockusb device.let's start.
 compile and install
 1. install libusb and libudev
 	sudo apt-get install libudev-dev libusb-1.0-0-dev dh-autoreconf
+	SLES/openSUSE: sudo zypper install systemd-devel libusb-1_0-devel autoconf automake
 2. go into root of rkdeveloptool
 3. ./autogen.sh
 4. ./configure
@@ -23,3 +24,4 @@ if you encounter the error like below:
 
 You should install pkg-config libusb-1.0:
 	sudo apt-get install pkg-config libusb-1.0
+	SLES/openSUSE: sudo zypper install pkg-config libusb-1_0-devel

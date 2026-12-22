@@ -205,6 +205,10 @@ CRKImage::CRKImage(string filename, bool &bCheck)
 			ulFwSize = imageHead.dwFWOffset + imageHead.dwFWSize;
 		nMd5DataSize = GetImageSize() - ulFwSize;
 		if (nMd5DataSize >= 160) {
+			if (nMd5DataSize - 32 > (int)sizeof(m_signMd5)) {
+				bCheck = false;
+				return;
+			}
 			m_bSignFlag = true;
 			m_signMd5Size = nMd5DataSize - 32;
 			fseeko(m_pFile, ulFwSize, SEEK_SET);
